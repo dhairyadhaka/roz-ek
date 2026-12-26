@@ -8,3 +8,5 @@ One new-age Indian product, every day. Live at https://roz-ek-product.vercel.app
 - `style.css`, `app.js`: the look and the animations.
 
 Vercel runs `node build.js` and updates the live site each time a change reaches the main branch.
+
+Brands are added every morning by a scheduled task that follows `ADDING_BRANDS.md`.

@@ -15,7 +15,25 @@
   "u": "https://www.mivi.in/products/superpods-opera-anc-earbud",
   "i": "https://cdn.shopify.com/s/files/1/0828/1391/1317/files/Explore_every_details_M_1_copy_06aa28a2-6d2c-4228-8769-9e58acbbc772.webp?v=1754548584&width=1000",
   "s": "https://www.businessworld.in/article/exclusive-how-mivi-created-made-in-india-buds-that-talk-back-to-the-world-562305",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://cdn.shopify.com/s/files/1/0828/1391/1317/files/Explore_every_details_M_6_copy_17e55b1f-e5dc-4dad-9195-a574668ad32d.webp?v=1754548584",
+   "https://cdn.shopify.com/s/files/1/0828/1391/1317/files/superpods-opera-anc-earbud-fb1-card3-featureblock.png?v=1788436789",
+   "https://cdn.shopify.com/s/files/1/0828/1391/1317/files/superpods-opera-anc-earbud-fb1-card1-featureblock.png?v=1788436791"
+  ],
+  "rt": {
+   "n": 71,
+   "a": 4.4,
+   "ds": [
+    44,
+    12,
+    13,
+    2,
+    0
+   ]
+  },
+  "bg": "#f8faf7",
+  "fit": "float"
  },
  {
   "id": "nappa-dori",
@@ -33,7 +51,17 @@
   "u": "https://www.nappadori.com/products/the-hitchhiker-bag",
   "i": "https://www.nappadori.com/cdn/shop/files/THE-HITCHHIKER-NAVY-BLUE-FRONT_56f7bd69-f9a5-4a61-85ee-f1a61a3708c7.jpg?v=1755156082&width=1080",
   "s": "https://openthemagazine.com/business/untold-tanned-by-time-now-facing-scale-gautam-sinha-nappa-dori-the-cost-of-instinct",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://www.nappadori.com/cdn/shop/files/THE-HITCHHIKER-NAVY-BLUE-PERSPECTIVE_1024x.jpg?v=1789995991",
+   "https://www.nappadori.com/cdn/shop/files/THE-HITCHHIKER-NAVY-BLUE-FRONT-DETAIL_1024x.jpg?v=1789995989",
+   "https://www.nappadori.com/cdn/shop/files/THE-HITCHHIKER-NAVY-BLUE-BACK_1024x.jpg?v=1789995992"
+  ],
+  "rt": {
+   "n": 7
+  },
+  "bg": "#ffffff",
+  "fit": "float"
  },
  {
   "id": "vilvah",
@@ -51,7 +79,13 @@
   "u": "https://www.vilvahstore.com/products/milk-drops-face-brightening-serum",
   "i": "https://www.vilvahstore.com/cdn/shop/files/M1.jpg?v=1767004381&width=1080",
   "s": "https://www.indianstartuptimes.com/startup-deep-dive/vilvah-deep-dive/",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "rt": {
+   "n": 2642,
+   "a": 4.8
+  },
+  "bg": "#e8e9e1",
+  "fit": "scene"
  },
  {
   "id": "urban-monkey",
@@ -69,7 +103,17 @@
   "u": "https://www.urbanmonkey.com/products/suede-brim-baseball-cap-black",
   "i": "https://www.urbanmonkey.com/cdn/shop/files/reshoot_super_suede_black_2026_04.jpg?v=1781746979&width=900",
   "s": "https://geeksaroundglobe.com/urban-monkey-net-worth-update",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://www.urbanmonkey.com/cdn/shop/files/reshoot_super_suede_black_2026_01.jpg?v=1781746979",
+   "https://www.urbanmonkey.com/cdn/shop/files/reshoot_super_suede_black_2026_03.jpg?v=1781746979"
+  ],
+  "rt": {
+   "n": 813,
+   "a": 4.8
+  },
+  "bg": "#fefefe",
+  "fit": "float"
  },
  {
   "id": "zouk",
@@ -87,7 +131,24 @@
   "u": "https://zouk.co.in/products/mughal-motif-office-essential-tote-bag_1",
   "i": "https://zouk.co.in/cdn/shop/files/Mughal_Motif_Office_Essential_Bag1_2.jpg?format=webp&v=1774856010&width=1080",
   "s": "https://fashionaudit.com/zouk-brand-audit/",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://zouk.co.in/cdn/shop/files/Frame54.jpg?v=1790669488"
+  ],
+  "rt": {
+   "n": 2317,
+   "a": 4.8,
+   "ds": [
+    1837,
+    479,
+    0,
+    0,
+    1
+   ],
+   "gr": 1
+  },
+  "bg": "#efe6e2",
+  "fit": "scene"
  },
  {
   "id": "goboult",
@@ -105,7 +166,17 @@
   "u": "https://www.goboult.co.in/products/z40",
   "i": "https://cdn.shopify.com/s/files/1/0548/8849/7221/files/Artboard61copy8.jpg?v=1767004757&width=1000",
   "s": "https://laffaz.com/goboult-bootstrapped-revenue-india-wearables/",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://goboult.co.in/cdn/shop/files/Artboard61copy3.jpg?v=1767726101",
+   "https://goboult.co.in/cdn/shop/files/Artboard61copy2.jpg?v=1767726101"
+  ],
+  "rt": {
+   "n": 302
+  },
+  "bg": "#ffffff",
+  "fit": "float",
+  "ct": 11
  },
  {
   "id": "mydesignation",
@@ -123,7 +194,15 @@
   "u": "https://www.mydesignation.com/products/renaissance-sweatshirt",
   "i": "https://www.mydesignation.com/cdn/shop/files/renaissance-sweatshirt-sweatshirt-mydesignation-8446174.jpg?v=1793495112&width=1080",
   "s": "https://entrackr.com/snippets/d2c-fashion-brand-mydesignation-raises-40-cr-in-series-a-round-11146761",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://www.mydesignation.com/cdn/shop/files/renaissance-sweatshirt-sweatshirt-mydesignation-1847079.jpg?v=1793495112",
+   "https://www.mydesignation.com/cdn/shop/files/renaissance-sweatshirt-sweatshirt-mydesignation-4370972.jpg?v=1793495112",
+   "https://www.mydesignation.com/cdn/shop/files/renaissance-sweatshirt-sweatshirt-mydesignation-5383124.jpg?v=1793495112",
+   "https://www.mydesignation.com/cdn/shop/files/renaissance-sweatshirt-sweatshirt-mydesignation-5837550.jpg?v=1793495112"
+  ],
+  "bg": "#ece4d8",
+  "fit": "scene"
  },
  {
   "id": "tea-trunk",
@@ -141,7 +220,26 @@
   "u": "https://teatrunk.in/products/chamomile-herb-tea-bags",
   "i": "https://teatrunk.in/cdn/shop/files/Chamomile_Herb_Tea_Box_1.jpg?v=1763709353",
   "s": "https://yourstory.com/2020/01/funding-alert-goa-tea-trunk-rebalance",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://teatrunk.in/cdn/shop/files/Chamomile_Herb_Tea_Box_2.jpg?v=1763709353",
+   "https://teatrunk.in/cdn/shop/files/Chamomile_Herb_Tea_Box_5.jpg?v=1763709353",
+   "https://teatrunk.in/cdn/shop/files/02.jpg?v=1763709353"
+  ],
+  "rt": {
+   "n": 358,
+   "a": 4.9,
+   "ds": [
+    326,
+    28,
+    3,
+    0,
+    1
+   ],
+   "gr": 1
+  },
+  "bg": "#ffffff",
+  "fit": "float"
  },
  {
   "id": "ambrane",
@@ -150,7 +248,7 @@
   "b": "Ambrane",
   "cat": "Audio and tech",
   "y": 2012,
-  "p": "India",
+  "p": "Delhi",
   "m": "self",
   "mt": "“Completely bootstrapped,” says Entrepreneur India",
   "r": "First in its best-selling power banks",
@@ -159,7 +257,16 @@
   "u": "https://ambraneindia.com/products/aerosync-snap",
   "i": "https://ambraneindia.com/cdn/shop/files/wireless-power-bank-for-iphone.webp?v=1763201450&width=1000",
   "s": "https://india.entrepreneur.com/news-and-trends/from-charging-phones-to-powering-homes-how-ambrane-became/492866",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://ambraneindia.com/cdn/shop/files/wireless-power-bank.webp?v=1765203921",
+   "https://ambraneindia.com/cdn/shop/files/magsafe-wireless-power-bank.webp?v=1765203921"
+  ],
+  "rt": {
+   "n": 341
+  },
+  "bg": "#ffffff",
+  "fit": "float"
  },
  {
   "id": "bacca-bucci",
@@ -177,7 +284,19 @@
   "u": "https://baccabucci.com/products/bacca-bucci-balance-men-s-sports-sneakers-ultra-light-jacquard-running-shoes-with-cushioned-rebound-sole-eva-rubber-heavy-duty-outsole-all-day-comfort-breathable-daily-trainers",
   "i": "https://baccabucci.com/cdn/shop/files/IMG_9037_cd15cc73-8c83-40f2-83b7-e802b58c88c6.jpg?v=1795254309&width=1080",
   "s": "https://startuppedia.in/startup-stories/meet-the-co-founder-duo-with-ca-backgrounds-who-built-bacca-bucci-an-indian-footwear-accessories-brand-worth-rs-130-crore-9306966",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://baccabucci.com/cdn/shop/files/Green4copy6.jpg?v=1795254309",
+   "https://baccabucci.com/cdn/shop/files/Green3copy6.jpg?v=1795254309",
+   "https://baccabucci.com/cdn/shop/files/Green2copy6.jpg?v=1795254309",
+   "https://baccabucci.com/cdn/shop/files/Green1copy5.jpg?v=1795254309"
+  ],
+  "rt": {
+   "n": 60,
+   "a": 4.9
+  },
+  "bg": "#ffffff",
+  "fit": "float"
  },
  {
   "id": "blue-tokai",
@@ -195,7 +314,12 @@
   "u": "https://bluetokaicoffee.com/collections/bestsellers/products/elkhill-estate",
   "i": "https://bluetokaicoffee.com/cdn/shop/files/1.-Elkhill-Estates-_Front_39e2aeec-9d3e-4484-93e3-7028fbbe1aaf.jpg?v=1781529234&width=1080",
   "s": "https://yourstory.com/2024/08/blue-tokai-raises-35-million-series-c-round-verlinvest-coffee",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://bluetokaicoffee.com/cdn/shop/files/3.-Elkhill-Estates-_Back.jpg?v=1779775644"
+  ],
+  "bg": "#fff5e9",
+  "fit": "scene"
  },
  {
   "id": "comet",
@@ -213,7 +337,19 @@
   "u": "https://www.wearcomet.com/products/aeres-oakwood",
   "i": "https://www.wearcomet.com/cdn/shop/files/NewLateral_3.jpg?v=1780055689&width=1080",
   "s": "https://yourstory.com/2026/09/sneaker-brand-comet-rs-100-cr-series-b-led-by-verlinvest",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://www.wearcomet.com/cdn/shop/files/Front_ZOom_12.jpg?v=1780464429",
+   "https://www.wearcomet.com/cdn/shop/files/Artboard_2_4.jpg?v=1780406774",
+   "https://www.wearcomet.com/cdn/shop/files/Angle3_5.jpg?v=1780055689",
+   "https://www.wearcomet.com/cdn/shop/files/BackZoom_5.jpg?v=1780055689"
+  ],
+  "rt": {
+   "n": 18,
+   "a": 5
+  },
+  "bg": "#f7f7f7",
+  "fit": "float"
  },
  {
   "id": "deconstruct",
@@ -221,8 +357,8 @@
   "n": "SPF 50 gel sunscreen",
   "b": "Deconstruct",
   "cat": "Skincare",
-  "y": "",
-  "p": "India",
+  "y": 2020,
+  "p": "Bengaluru, Karnataka",
   "m": "for",
   "mt": "L’Oréal’s investment arm and others",
   "r": "First in Deconstruct’s bestseller list",
@@ -231,7 +367,16 @@
   "u": "https://thedeconstruct.in/products/gel-sunscreen-for-oily-skin",
   "i": "https://thedeconstruct.in/cdn/shop/files/Untitled-1GS_50G.webp?v=1780469745&width=1080",
   "s": "https://yourstory.com/2025/01/beauty-startup-deconstruct-skincare-brand-funding-d2c-quick-commerce-lorals-vc-arm-bold",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://thedeconstruct.in/cdn/shop/files/Gel_sunscreen_listing.webp?v=1775976609"
+  ],
+  "rt": {
+   "n": 2183,
+   "a": 4.4
+  },
+  "bg": "#ebe5e0",
+  "fit": "scene"
  },
  {
   "id": "boldfit",
@@ -239,8 +384,8 @@
   "n": "GripLock pull-up bar",
   "b": "Boldfit",
   "cat": "Fitness",
-  "y": 2018,
-  "p": "India",
+  "y": 2019,
+  "p": "Bengaluru, Karnataka",
   "m": "for",
   "mt": "Bessemer of the US, KL Rahul and others",
   "r": "First in Boldfit’s bestseller list",
@@ -249,7 +394,16 @@
   "u": "https://www.boldfit.com/products/griplock-pull-up-bar?variant=42485808529495",
   "i": "https://www.boldfit.com/cdn/shop/files/categories1_8.jpg?v=1784704488&width=1200",
   "s": "https://yourstory.com/2024/11/kl-rahul-boldfit-raises-110-crore-a-bessemer-ventures",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://www.boldfit.com/cdn/shop/files/HeroImageOption1_7d02a2a7-c92b-41ce-bfc2-184ab109a8ca.png?v=1787034197"
+  ],
+  "rt": {
+   "n": 552,
+   "a": 4.9
+  },
+  "bg": "#fefefe",
+  "fit": "float"
  },
  {
   "id": "phool",
@@ -267,6 +421,15 @@
   "u": "https://phool.co/products/phool-natural-incense-sticks-nagchampa",
   "i": "https://phool.co/cdn/shop/products/IMG_5067.jpg?v=1660635195&width=1000",
   "s": "https://www.iitk.ac.in/phool-raises-funding-from-sixth-sense-ventures",
-  "d": "2026-12-26"
+  "d": "2026-12-26",
+  "g": [
+   "https://phool.co/cdn/shop/products/IMG_5062.jpg?v=1706949798",
+   "https://phool.co/cdn/shop/products/IMG_5063.jpg?v=1706949798"
+  ],
+  "rt": {
+   "n": 298
+  },
+  "bg": "#e9e8ea",
+  "fit": "scene"
  }
 ]

@@ -34,6 +34,14 @@ Add up to 2 a day. At least 1 must be `self` or `in`, because only those can be 
 | t | 2 to 3 plain sentences, under 330 characters: who started it, one real detail, what the product is |
 | u / i / s | buy link / photo link / link to the ownership source |
 | d | the day it was checked, YYYY-MM-DD |
+| g | optional: up to 4 more photo links from the same product page |
+| rt | optional: the product's own rating on the brand's site, e.g. `{"a":4.8,"n":813}` |
+
+Leave out `bg` and `fit`: the site measures the photo's background by itself. The craft pattern is chosen from the state at the end of `p`, so confirm the city and state from a page you read. Without one, use "India".
+
+**Photos (`i` and `g`)**: clean pictures of the product only. No adverts, text cards, ingredient cards, certificates or before-and-after pictures. You often cannot see them, so go by the file name and description, and leave a photo out when unsure.
+
+**Ratings (`rt`)**: only the number shown for this exact product on the brand's own site. `n` is how many ratings. Leave out `a` if no average is shown, and leave out `rt` if there are no reviews or the page shows two different numbers. Never write a review or copy a customer's words.
 
 Write plainly. No hype, no health or beauty promises stated as fact.
 

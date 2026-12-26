@@ -2,6 +2,7 @@
 const fs=require('fs'),path=require('path'),O=path.join(__dirname,'public'),craft=require('./crafts.js');
 const D=JSON.parse(fs.readFileSync(path.join(__dirname,'brands.json'),'utf8'));
 require('./check.js')(D);
+try{require('child_process').execFileSync(process.execPath,[path.join(__dirname,'check.js')],{stdio:'inherit'})}catch{process.exit(1)}
 fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+'/brands',{recursive:true});fs.mkdirSync(O+'/craft');
 for(const [k,s] of craft.tiles())fs.writeFileSync(`${O}/craft/${k}.svg`,s);
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),rs=n=>'₹'+n.toLocaleString('en-IN'),num=n=>n.toLocaleString('en-IN');

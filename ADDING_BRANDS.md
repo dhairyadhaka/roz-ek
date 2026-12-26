@@ -41,9 +41,11 @@ Leave out `bg` and `fit`: the site measures the photo's background by itself. Th
 
 **Photos (`i` and `g`)**: clean pictures of the product only. No adverts, text cards, ingredient cards, certificates or before-and-after pictures. You often cannot see them, so go by the file name and description, and leave a photo out when unsure.
 
+**Photo size**: every photo must be at least 900 pixels wide. `node build.js` measures them and stops if one is smaller. Use a larger photo of the same product from the brand's own site, or leave that photo out. If the main photo (`i`) has no larger version, skip the brand. If the build warns that it could not measure a new photo, open the photo and check its width before saving.
+
 **Ratings (`rt`)**: only the number shown for this exact product on the brand's own site. `n` is how many ratings. Leave out `a` if no average is shown, and leave out `rt` if there are no reviews or the page shows two different numbers. Never write a review or copy a customer's words.
 
 Write plainly. No hype, no health or beauty promises stated as fact.
 
 ## Before saving
-Run `node build.js`. It must finish without errors. Change only `brands.json`. Never edit, move or delete existing entries.
+Run `node build.js`. It must finish without errors, and without a warning about the brand you are adding. Change only `brands.json`. Never edit, move or delete existing entries.

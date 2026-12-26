@@ -8,7 +8,7 @@ DD is a product manager building this alone, with no technical background. Expla
 ## How it works
 - Plain HTML, CSS and JavaScript. No framework and nothing to install. `node build.js` turns `brands.json` into the site in `public/`, which is never committed.
 - Anything pushed to `main` goes live on Vercel within about a minute.
-- `check.js` stops the build when a brand entry is incomplete or repeated.
+- `check.js` stops the build when a brand entry is incomplete or repeated, or when a photo is under 900 pixels wide. Photos it cannot reach only give a warning.
 - `crafts.js` draws the craft pattern for each state; it is chosen from the state at the end of a brand's `p`.
 - `app.js` has the daily product, close-up viewer, catalogue search and reviews.
 - `api/reviews.js` stores reader reviews. `/moderate` is where the owner approves them.

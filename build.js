@@ -1,7 +1,8 @@
 // Builds the whole website into ./public from brands.json. Run: node build.js
 const fs=require('fs'),path=require('path'),O=path.join(__dirname,'public'),craft=require('./crafts.js');
 const D=JSON.parse(fs.readFileSync(path.join(__dirname,'brands.json'),'utf8'));
-require('./check.js')(D);
+const S=JSON.parse(fs.readFileSync(path.join(__dirname,'stories.json'),'utf8'));
+require('./check.js')(D,S);
 try{require('child_process').execFileSync(process.execPath,[path.join(__dirname,'check.js')],{stdio:'inherit'})}catch{process.exit(1)}
 fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+'/brands',{recursive:true});fs.mkdirSync(O+'/craft');
 for(const [k,s] of craft.tiles())fs.writeFileSync(`${O}/craft/${k}.svg`,s);
@@ -29,14 +30,26 @@ fs.writeFileSync(`${O}/${file}`,`<!DOCTYPE html>
 <footer><a class="logo" href="${r}index.html">Roz Ek</a><p>One new-age Indian product, every day. Prices and ratings were read when each brand was added and will change. Photos belong to the brands and load from their own sites. Craft patterns are our own drawings. Not affiliated with the brands.</p></footer>
 <dialog id="zoom" aria-label="Closer look"><div class="pan"><img alt=""></div><div class="zbar"><button type="button" data-z="-1">Previous</button><span></span><button type="button" data-z="1">Next</button><button type="button" data-z="x">Close</button></div></dialog>
 ${data?`<script src="${r}brands.js"></script>`:''}<script src="${r}app.js"></script></body></html>`)};
+// the brand stories in stories.json: how it began, the money, one honest note, one fun fact
+const paras=s=>s.split('\n\n').map(p=>`<p>${e(p)}</p>`).join('');
+const words=s=>JSON.stringify([s.h,s.lead,s.nums,s.parts,s.money,s.know,s.fun]).split(/\s+/).length;
+const story=x=>{const s=S[x.id];if(!s)return '';const m=s.money,top=m.bars&&Math.max(...m.bars.map(b=>b[1])),row=(h,b)=>`<div class="own"><h3>${h}</h3><div>${b}</div></div>`;
+return `<section class="story" id="story"><div class="intro"><p class="when">The story of ${e(x.b)}, a ${Math.ceil(words(s)/200)} minute read</p><h2>${e(s.h)}</h2><p class="big">${e(s.lead)}</p></div>
+<dl class="nums">${s.nums.map(([v,l])=>`<div><dt>${e(l)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
+${s.parts.map(([h,t])=>row(e(h),paras(t))).join('')}
+${row('The money',(m.bars?`<p class="when">${e(m.unit)}</p><div class="dist money">${m.bars.map(([l,v,t])=>`<p><span>${e(l)}</span><i><u style="width:${v/top*100}%"></u></i><span>${e(t)}</span></p>`).join('')}</div>`:'')+paras(m.text))}
+${row('Good to know',paras(s.know))}
+${row('Tell a friend',`<p class="big">${e(s.fun)}</p>`)}
+<p class="srcs">Read from ${s.src.map(([n,u])=>`<a href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a>`).join(', ')}. Checked ${new Date(s.d+'T00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}.</p></section>`};
 const cats=[...new Set(D.map(x=>x.cat))],t=D[0];
 const grid=(L,r)=>`<div class="grid">${L.map(x=>card(x,r)).join('')}</div>`;
 
 page('index.html',{title:'Roz Ek: one new-age Indian product, every day',desc:'A new product from a new-age Indian brand every day, with who makes it, who owns it and where to buy it.',img:t.i,cls:'home',data:1,body:r=>`
 <div id="curtain" class="${t.c}" aria-hidden="true" hidden><div class="craft"></div><p><b id="dnum">26</b><span id="dmon">December</span></p></div>
+<p class="tag"><span class="sr">Roz ek Indian product, Indian brand, Indian dream, reason to buy Indian.</span><span aria-hidden="true">Roz ek <span id="tw">Indian product</span></span></p>
 ${stage(t,r)}
 <section class="bar"><div><p class="when" id="when">Today’s Indian product</p><h1 id="hn">${t.n}</h1><p class="from" id="hb">${t.b}, ${t.p}</p></div>
-<div class="buy"><p><b id="hp">${rs(t.pr)}</b><span id="hr">${t.rl}</span></p><div class="act"><a class="btn main" id="hbuy" href="${e(t.u)}" target="_blank" rel="noopener">Buy from ${t.b}</a><a class="btn" id="hmore" href="brands/${t.id}.html">See all of it</a></div></div></section>
+<div class="buy"><p><b id="hp">${rs(t.pr)}</b><span id="hr">${t.rl}</span></p><div class="act"><a class="btn main" id="hbuy" href="${e(t.u)}" target="_blank" rel="noopener">Buy from ${t.b}</a><a class="btn" id="hmore" href="brands/${t.id}.html${S[t.id]?'#story':''}">${S[t.id]?'Read their story':'See all of it'}</a></div></div></section>
 <section class="tell"><p class="big" id="ht">${t.t}</p><p class="behind" id="hc">Behind it: ${t.cr.name}, ${t.cr.line}.</p><p class="again"><button type="button" id="again">Show me another</button><span id="left"></span></p></section>
 <section class="block"><h2>The next seven days</h2><div class="row" id="days">${D.filter(x=>x.m!=='for').slice(0,7).map(x=>card(x,r)).join('')}</div></section>
 <section class="block"><div class="head"><h2>Everything so far</h2><a href="catalogue.html">Search the catalogue</a></div>${grid([...D].reverse().slice(0,15),r)}</section>`});
@@ -56,6 +69,7 @@ ${stage(x,r)}
 <section class="bar"><div><p class="when">${x.b}</p><h1>${x.n}</h1><p class="from">${x.p}</p></div><div class="buy"><p><b>${rs(x.pr)}</b>${x.rl?`<a href="#reviews">${x.rl}</a>`:''}</p><div class="act"><a class="btn main" href="${e(x.u)}" target="_blank" rel="noopener">Buy from ${x.b}</a></div></div></section>
 <section class="tell"><p class="big">${x.t}</p><p class="behind">Behind it: ${x.cr.name}, ${x.cr.line}.</p></section>
 ${g.length?`<section class="gal n${Math.min(g.length,4)}" aria-label="More photos">${g.map((u,i)=>`<button type="button" class="gi" aria-label="Look closer at photo ${i+2}"><img src="${e(sz(u,1200))}" data-big="${e(sz(u,2200))}" alt="${e(x.b+' '+x.n+', photo '+(i+2))}" loading="lazy"></button>`).join('')}</section>`:''}
+${story(x)}
 <section class="facts"><dl><div><dt>Why this one</dt><dd>${x.r}</dd></div><div><dt>${M[x.m]}</dt><dd>${x.mt}. <a href="${e(x.s)}" target="_blank" rel="noopener">Source</a></dd></div>${x.y?`<div><dt>Since</dt><dd>${x.y}</dd></div>`:''}<div><dt>Price seen</dt><dd>${new Date(x.d+'T00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</dd></div></dl></section>
 <section class="block" id="reviews"><h2>What buyers say</h2>${ratings(x)}
 <div id="ours" data-b="${x.id}" hidden><div class="head"><h3>From Roz Ek readers</h3><button class="btn" type="button" id="write">Write a review</button></div><div id="list"></div>
@@ -76,6 +90,6 @@ ${[['self','Reported to be built on the founders’ own money. These can be the 
 page('moderate.html',{title:'Check reviews | Roz Ek',desc:'For the site owner.',noindex:1,body:()=>`<section class="block top"><h1>Check reviews</h1><form id="mk"><label for="key">Your review password<input id="key" type="password" autocomplete="current-password" required></label><button class="btn main" type="submit">Show waiting reviews</button></form><p id="mmsg" role="status"></p><div id="mlist"></div></section>`});
 page('404.html',{title:'Page not found | Roz Ek',desc:'This page does not exist.',body:()=>`<section class="block top"><h1>Nothing on this shelf</h1><p class="big">The page you wanted is not here.</p><p><a class="btn main" href="/">Go to today’s product</a></p></section>`});
 
-fs.writeFileSync(O+'/brands.js','window.BRANDS='+JSON.stringify(D.map(({id,c,n,b,cat,p,m,pr,t,u,i,bg,fit,ct,g,rt,cr,rl})=>({id,c,n,b,cat,p,m,pr,t,u,i:sz(i,1600),th:sz(i,1000),pb:sz(i,80),g1:g?sz(g[0],1000):'',bg,fit,ct,a:rt&&rt.a,cr,rl})))+';');
+fs.writeFileSync(O+'/brands.js','window.BRANDS='+JSON.stringify(D.map(({id,c,n,b,cat,p,m,pr,t,u,i,bg,fit,ct,g,rt,cr,rl})=>({id,c,n,b,cat,p,m,pr,t,u,i:sz(i,1600),th:sz(i,1000),pb:sz(i,80),g1:g?sz(g[0],1000):'',bg,fit,ct,a:rt&&rt.a,cr,rl,st:S[id]?1:undefined})))+';');
 fs.writeFileSync(O+'/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#ffb81c"/><g fill="#c0331a">'+Array.from({length:10},(_,i)=>`<path d="M32 32L27 -8H37Z" transform="rotate(${i*36} 32 32)"/>`).join('')+'</g><circle cx="32" cy="32" r="15" fill="#2a0f1e"/></svg>');
 for(const f of['style.css','app.js'])fs.copyFileSync(path.join(__dirname,f),`${O}/${f}`);

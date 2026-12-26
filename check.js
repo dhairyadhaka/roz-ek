@@ -1,6 +1,6 @@
 // Stops the build if a brand entry is incomplete or repeated, so a mistake never reaches the live site.
 const CATS=['Audio and tech','Bags','Skincare','Fashion','Food and drink','Fitness','Home','Beauty','Kids','Pets','Stationery','Jewellery','Travel'];
-module.exports=D=>{const bad=[],seen=new Set();D.forEach((x,k)=>{const no=m=>bad.push(`${x.id||'entry '+k}: ${m}`);
+module.exports=(D,S={})=>{const bad=[],seen=new Set();D.forEach((x,k)=>{const no=m=>bad.push(`${x.id||'entry '+k}: ${m}`);
 if(!/^[a-z0-9-]+$/.test(x.id||''))no('id must be lower case letters, digits and hyphens');
 const id='#'+x.id,name=(x.b||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(seen.has(id)||seen.has(name))no('already in the list');seen.add(id);seen.add(name);
 for(const f of['n','b','cat','p','mt','r','t'])if(typeof x[f]!=='string'||!x[f].trim()||/[<>]/.test(x[f]))no(f+' is missing or has < or >');
@@ -11,6 +11,17 @@ if(x.g&&!(Array.isArray(x.g)&&x.g.length<7&&x.g.every(u=>/^https:\/\/[^\s"'<>()]
 if(x.rt&&!(Number.isInteger(x.rt.n)&&x.rt.n>0&&(x.rt.a===undefined||(x.rt.a>=1&&x.rt.a<=5))))no('rt needs n above 0, and a between 1 and 5 if known');
 if(x.bg&&!/^#[0-9a-f]{6}$/.test(x.bg))no('bg must look like #ffffff');if(x.fit&&!['float','scene'].includes(x.fit))no('fit must be float or scene');
 if((x.t||'').length>330)no('story is too long');if(k&&D[k-1].c===x.c)no('same colour as the brand before it')});
+// brand stories: short enough to read in 5 minutes, with every number traceable to a source
+const txt=v=>typeof v==='string'&&v.trim()&&!/[<>]/.test(v),pair=v=>Array.isArray(v)&&v.length===2&&v.every(txt);
+for(const [id,s] of Object.entries(S)){const no=m=>bad.push(`story ${id}: ${m}`),m=s.money||{};
+if(!D.some(x=>x.id===id))no('no brand has this id');
+for(const f of['h','lead','know','fun'])if(!txt(s[f]))no(f+' is missing or has < or >');
+if(!(Array.isArray(s.nums)&&s.nums.length===3&&s.nums.every(pair)))no('nums needs 3 pairs of number and label');
+if(!(Array.isArray(s.parts)&&s.parts.length>1&&s.parts.length<5&&s.parts.every(pair)))no('parts needs 2 to 4 pairs of heading and text');
+if(!txt(m.text))no('money needs text');if(m.bars&&!(txt(m.unit)&&m.bars.length>1&&m.bars.every(b=>b.length===3&&txt(b[0])&&b[1]>0&&txt(b[2]))))no('money bars need a unit, and a label, number and text each');
+if(!(Array.isArray(s.src)&&s.src.length>1&&s.src.every(v=>pair(v)&&/^https:\/\/[^\s"'<>]+$/.test(v[1]))))no('src needs at least 2 named https links');
+if(!/^\d{4}-\d\d-\d\d$/.test(s.d||''))no('d must be a date');
+if(JSON.stringify(s).split(/\s+/).length>900)no('too long, keep it under 900 words')}
 if(bad.length){console.error(bad.join('\n'));process.exit(1)}console.log(D.length+' brands checked')};
 
 

@@ -942,5 +942,239 @@
   "i": "https://cdn.shopify.com/s/files/1/0503/5442/1920/files/Suru_Kids_dinner_set.png?v=1796968126",
   "d": "2026-12-26",
   "c": "peacock"
+ },
+ {
+  "id": "ekatra",
+  "n": "Handmade fabric journal",
+  "b": "Ekatra",
+  "cat": "Stationery",
+  "y": 2019,
+  "p": "Kota, Rajasthan",
+  "m": "in",
+  "mt": "Peyush Bansal and Amit Jain, agreed on Shark Tank India",
+  "r": "First in Ekatra’s bestseller list",
+  "pr": 450,
+  "t": "Aishwarya Jhawar runs Ekatra with her mother, Minakshi, and trains homemakers in Kota to make its stationery. This A5 journal has a fabric cover stitched by hand and plain pages inside.",
+  "u": "https://ekatrahandmade.com/products/a5-handcrafted-journal",
+  "s": "https://yourstory.com/2023/09/mother-daughter-duo-empowering-indian-homemakers",
+  "rt": {
+   "a": 5,
+   "n": 7
+  },
+  "i": "https://cdn.shopify.com/s/files/1/0685/6110/9295/files/MG_8631.jpg?v=1780474788",
+  "g": [
+   "https://cdn.shopify.com/s/files/1/0685/6110/9295/files/MG_3396.jpg?v=1765289556",
+   "https://cdn.shopify.com/s/files/1/0685/6110/9295/files/MG_3365.jpg?v=1765289556"
+  ],
+  "d": "2026-12-26",
+  "c": "marigold"
+ },
+ {
+  "id": "sonic-lamb",
+  "n": "Obsidian Black headphones",
+  "b": "Sonic Lamb",
+  "cat": "Audio and tech",
+  "y": 2018,
+  "p": "Hubballi, Karnataka",
+  "m": "for",
+  "mt": "Peyush Bansal and others; PitchBook also lists a Danish backer",
+  "r": "First when its shop is sorted by best-selling",
+  "pr": 16999,
+  "t": "Engineers Navajith Karkera and Jagath Biddappa started the company in 2018. These headphones have a small subwoofer in each side, so you feel the low notes as well as hear them. A detachable microphone comes in the box.",
+  "u": "https://soniclamb.com/products/over-ear-headphones-black",
+  "s": "https://pitchbook.com/profiles/company/530185-69",
+  "rt": {
+   "a": 4.81,
+   "n": 140
+  },
+  "i": "https://cdn.shopify.com/s/files/1/0769/3493/8929/files/website_gen1.png?v=1788935146",
+  "d": "2026-12-26",
+  "c": "peacock"
+ },
+ {
+  "id": "daakroom",
+  "n": "Classic letter writing kit",
+  "b": "DaakRoom",
+  "cat": "Stationery",
+  "y": 2013,
+  "p": "Delhi",
+  "m": "in",
+  "mt": "Ritesh Agarwal, agreed on Shark Tank India",
+  "r": "First product shown in DaakRoom’s shop",
+  "pr": 549,
+  "t": "Harnehmat Kaur and Shivani Mehta shared a room at design college and a love of letters. DaakRoom began in 2013 as a postcard stall in the college canteen. This kit holds what you need to write and post a letter by hand.",
+  "u": "https://daakroom.com/shop/letter-writing-kit/",
+  "s": "https://www.localsamosa.com/business/how-daak-room-once-appreciated-by-pm-modi-is-reviving-the-culture-of-letterwriting-4165300",
+  "rt": {
+   "a": 4.78,
+   "n": 32
+  },
+  "i": "https://daakroom.com/wp-content/uploads/2023/11/Classic_LWK-1.jpg",
+  "g": [
+   "https://daakroom.com/wp-content/uploads/2023/11/Classic_LWK-3.jpg",
+   "https://daakroom.com/wp-content/uploads/2023/11/Classic_LWK-2.jpg"
+  ],
+  "d": "2026-12-26",
+  "c": "sky"
+ },
+ {
+  "id": "smylo",
+  "n": "Wet cat food combo pack",
+  "b": "Smylo",
+  "cat": "Pets",
+  "y": 2024,
+  "p": "Gurugram, Haryana",
+  "m": "for",
+  "mt": "DSG Consumer Partners, which has its base in Singapore",
+  "r": "First when its shop is sorted by best-selling",
+  "pr": 1069,
+  "t": "Childhood friends Abhishek Agrawal and Kartikeya Gupta started Smylo in 2024 after struggling to find food for their own cat. This pack mixes all its adult recipes, made with fresh meat and no added preservatives.",
+  "u": "https://getsmylo.com/products/combo-pack-adult-1",
+  "s": "https://www.dsgcp.com/insights/cat-parenting-in-india-has-evolved-the-cat-food-aisle-has-not",
+  "rt": {
+   "a": 4.79,
+   "n": 230
+  },
+  "i": "https://cdn.shopify.com/s/files/1/0906/3189/7386/files/Pack_of_12_withbg.png?v=1789034361",
+  "d": "2026-12-26",
+  "c": "brick"
+ },
+ {
+  "id": "kreo",
+  "n": "Hive98 mechanical keyboard",
+  "b": "Kreo",
+  "cat": "Audio and tech",
+  "y": 2022,
+  "p": "Bengaluru, Karnataka",
+  "m": "in",
+  "mt": "Sauce.vc and others, 2023; Ritesh Agarwal, agreed on Shark Tank India",
+  "r": "First in-stock product when its shop is sorted by best-selling",
+  "pr": 2999,
+  "t": "Kreo began in 2022 to make gaming gear that costs less than the big global names. This wired keyboard fits a number pad into a smaller frame, has a metal volume knob, and lets you swap the switches without soldering.",
+  "u": "https://store.kreo-tech.com/products/hive98-v2-all-black-wired-mechanical-gaming-keyboard",
+  "s": "https://entrackr.com/2023/05/consumer-electronics-brand-kreo-raises-rs-6-5-cr-in-seed-round/",
+  "i": "https://store.kreo-tech.com/_next/image?url=https%3A%2F%2Fos-resources.gokwik.co%2F19g6ilvkiwu4w%2Fimages%2F17949832749448647896.png&w=1200&q=75",
+  "g": [
+   "https://store.kreo-tech.com/_next/image?url=https%3A%2F%2Fos-resources.gokwik.co%2F19g6ilvkiwu4w%2Fimages%2F17949832748098628221.png&w=1200&q=75",
+   "https://store.kreo-tech.com/_next/image?url=https%3A%2F%2Fos-resources.gokwik.co%2F19g6ilvkiwu4w%2Fimages%2F17949832749078634789.png&w=1200&q=75"
+  ],
+  "d": "2026-12-26",
+  "c": "marigold"
+ },
+ {
+  "id": "maisha",
+  "n": "Striped three-pocket bag",
+  "b": "Maisha by Esha",
+  "cat": "Bags",
+  "y": 2018,
+  "p": "Ahmedabad, Gujarat",
+  "m": "in",
+  "mt": "Amit Jain, agreed on Shark Tank India",
+  "r": "First when its shop is sorted by best-selling",
+  "pr": 2299,
+  "t": "Esha Shah left her accountancy studies to start Maisha, which she runs with her father and husband. This handmade cotton jacquard bag has a wide zipped middle, a pocket on each side and a bright tassel.",
+  "u": "https://maishalifestyle.com/products/black-and-white-stripes-three-pocket-jacquard-bag",
+  "s": "https://en.wikipedia.org/wiki/Shark_Tank_India_season_2",
+  "rt": {
+   "a": 4.82,
+   "n": 302
+  },
+  "i": "https://cdn.shopify.com/s/files/1/0581/9383/8255/products/MHG_0189.jpg?v=1755594336",
+  "g": [
+   "https://cdn.shopify.com/s/files/1/0581/9383/8255/products/IMG_7865_jpg.jpg?v=1755594335",
+   "https://cdn.shopify.com/s/files/1/0581/9383/8255/products/MHG_0190.jpg?v=1755594336",
+   "https://cdn.shopify.com/s/files/1/0581/9383/8255/products/04_b4e0d083-9b21-4b8f-b0e5-2ad960420138.jpg?v=1755594335"
+  ],
+  "d": "2026-12-26",
+  "c": "peacock"
+ },
+ {
+  "id": "hammer",
+  "n": "Screen wireless earbuds",
+  "b": "Hammer",
+  "cat": "Audio and tech",
+  "y": 2019,
+  "p": "Panipat, Haryana",
+  "m": "in",
+  "mt": "Aman Gupta, agreed on Shark Tank India; Rannvijay Singha, 2025",
+  "r": "First in-stock product when its shop is sorted by best-selling",
+  "pr": 1499,
+  "t": "Rohit Nandwani started Hammer in Panipat in 2019. These earbuds come in a case with its own small touchscreen, so you can change settings without taking out your phone. They also cut some outside noise.",
+  "u": "https://hammeronline.in/products/hammer-screen-tws-bluetooth-earbuds-with-anc-and-on-case-display",
+  "s": "https://indiantelevision.com/mam/hammer-ropes-in-rannvijay-singha-as-investor-unveils-fresh-product-lineup-250923/",
+  "rt": {
+   "a": 4.71,
+   "n": 572
+  },
+  "i": "https://cdn.shopify.com/s/files/1/0337/7102/8616/files/BestHammerScreenTWSEarbuds.webp?v=1713940395",
+  "g": [
+   "https://cdn.shopify.com/s/files/1/0337/7102/8616/files/TWSBluetoothEarbuds.webp?v=1713940395",
+   "https://cdn.shopify.com/s/files/1/0337/7102/8616/files/HammerScreenTWSBluetoothEarphones_e112db5b-e786-4324-8f1b-4bfa9299c302.webp?v=1713940395",
+   "https://cdn.shopify.com/s/files/1/0337/7102/8616/files/BluetoothWirelessEarphones_690b7b1b-c039-4990-90d7-69e8dab47354.webp?v=1713940395"
+  ],
+  "d": "2026-12-26",
+  "c": "sky"
+ },
+ {
+  "id": "nootie",
+  "n": "Assorted cat gravy pack",
+  "b": "Nootie",
+  "cat": "Pets",
+  "y": 2022,
+  "p": "Delhi",
+  "m": "in",
+  "mt": "Kairon Capital and others, 2026",
+  "r": "Among the top ten when its shop is sorted by best-selling, picked for its clear photo",
+  "pr": 470,
+  "t": "Brothers Akshay and Karan Mahendru launched Nootie in 2022; their family runs the Pet Point shops. This pack holds four different ready-to-serve gravies for cats, in pouches of 170 grams.",
+  "u": "https://www.nootie.in/products/nibblr-purr-assorted-gravy-pack-for-cats",
+  "s": "https://entrackr.com/snippets/pet-care-brand-nootie-raises-rs-113-cr-led-by-kairon-capital-12931691",
+  "i": "https://cdn.shopify.com/s/files/1/0746/0270/9229/files/nibblr-purr-gravy-for-cats-4-x-170g-assorted-gravy-pack-taurine-enriched-high-protein-meal-topper-for-cat-6950841.jpg?v=1786415770",
+  "d": "2026-12-26",
+  "c": "brick"
+ },
+ {
+  "id": "odd-giraffe",
+  "n": "You & Me photobook",
+  "b": "Odd Giraffe",
+  "cat": "Stationery",
+  "y": "",
+  "p": "Mumbai, Maharashtra",
+  "m": "in",
+  "mt": "TiE Mumbai’s angel investors, 2019",
+  "r": "First full product in stock when its shop is sorted by best-selling",
+  "pr": 1999,
+  "t": "Karan Joshi wanted a good notebook for his team one Diwali and found only dull black diaries, so he and his sibling Sanil began making their own. This hardcover photobook starts at 24 thick matte pages and grows to 72.",
+  "u": "https://oddgiraffe.com/products/the-photobook-medium-16",
+  "s": "https://pulse.d2cinsider.com/gifting-planners-became-digital-stationary-business-for-this-sibling-duo/",
+  "i": "https://cdn.shopify.com/s/files/1/0045/6061/7507/files/27_aacda389-f29c-46fd-871c-4cf8523d8b23.webp?v=1700732615",
+  "g": [
+   "https://cdn.shopify.com/s/files/1/0045/6061/7507/products/Asset22_1316c36d-0067-4a38-953a-1d937c31597f.jpg?v=1700732615",
+   "https://cdn.shopify.com/s/files/1/0045/6061/7507/products/Asset25_0eacb297-188f-44f6-873d-340defbc3032.jpg?v=1700732615"
+  ],
+  "d": "2026-12-26",
+  "c": "marigold"
+ },
+ {
+  "id": "tohands",
+  "n": "Smart Calculator V5",
+  "b": "Tohands",
+  "cat": "Audio and tech",
+  "y": "",
+  "p": "Bengaluru, Karnataka",
+  "m": "in",
+  "mt": "Radhika Gupta and Varun Dua, through Shark Tank India, and Turbostart",
+  "r": "The product Tohands is built around",
+  "pr": 4699,
+  "t": "Praveen Mishra and his co-founders built Tohands for small shopkeepers. It works like an ordinary calculator, but also records each sale and expense, makes bills and shows a payment code for the customer to scan.",
+  "u": "https://smart.tohands.in/products/smart-calculator-v5",
+  "s": "https://cxotoday.com/media-coverage/tohands-aims-to-digitize-1-million-kirana-stores-in-1-year-with-indias-first-ai-powered-smart-calculator/",
+  "rt": {
+   "a": 4.1,
+   "n": 138
+  },
+  "i": "https://smart.tohands.in/cdn/shop/files/render-front-2_1.png?v=1749875204",
+  "d": "2026-12-26",
+  "c": "peacock"
  }
 ]

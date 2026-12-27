@@ -1,6 +1,6 @@
 // Stops the build if a brand entry is incomplete or repeated, so a mistake never reaches the live site.
 const CATS=['Audio and tech','Bags','Skincare','Fashion','Food and drink','Fitness','Home','Beauty','Kids','Pets','Stationery','Jewellery','Travel'];
-module.exports=(D,S={})=>{const bad=[],seen=new Set();D.forEach((x,k)=>{const no=m=>bad.push(`${x.id||'entry '+k}: ${m}`);
+module.exports=(D,S={},P=[])=>{const bad=[],seen=new Set();D.forEach((x,k)=>{const no=m=>bad.push(`${x.id||'entry '+k}: ${m}`);
 if(!/^[a-z0-9-]+$/.test(x.id||''))no('id must be lower case letters, digits and hyphens');
 const id='#'+x.id,name=(x.b||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(seen.has(id)||seen.has(name))no('already in the list');seen.add(id);seen.add(name);
 for(const f of['n','b','cat','p','mt','r','t'])if(typeof x[f]!=='string'||!x[f].trim()||/[<>]/.test(x[f]))no(f+' is missing or has < or >');
@@ -22,6 +22,10 @@ if(!txt(m.text))no('money needs text');if(m.bars&&!(txt(m.unit)&&m.bars.length>1
 if(!(Array.isArray(s.src)&&s.src.length>1&&s.src.every(v=>pair(v)&&/^https:\/\/[^\s"'<>]+$/.test(v[1]))))no('src needs at least 2 named https links');
 if(!/^\d{4}-\d\d-\d\d$/.test(s.d||''))no('d must be a date');
 if(JSON.stringify(s).split(/\s+/).length>900)no('too long, keep it under 900 words')}
+// extra products, written by add-products.js
+const pid=new Set();for(const p of P){const no=m=>bad.push(`product ${p.id}: ${m}`);if(!/^[a-z0-9-]+$/.test(p.id||'')||pid.has(p.id))no('id is wrong or repeated');pid.add(p.id);
+if(!D.some(x=>x.id===p.b))no('no brand has this id');if(!txt(p.n))no('n is missing or has < or >');if(!/^[a-z0-9%_-]+$/.test(p.h||''))no('h is not a product address');if(!/^https:\/\/[^\s"'<>()]+$/.test(p.i||''))no('i must be an https link');
+if(!(p.pr>0&&p.k>0&&p.a>=1&&p.a<=5&&Number.isInteger(p.n2)&&p.n2>0))no('price, place or rating is missing');if(!/^\d{4}-\d\d-\d\d$/.test(p.d||'')||!/^\d{4}-\d\d-\d\d$/.test(p.v||''))no('d and v must be dates')}
 if(bad.length){console.error(bad.join('\n'));process.exit(1)}console.log(D.length+' brands checked')};
 
 
@@ -48,5 +52,5 @@ await Promise.all(Array.from({length:12},async()=>{while(n<L.length){const o=L[n
 for(const o of unknown)console.warn(`Warning, could not measure: ${o.id} ${o.u}`);
 if(small.length){for(const o of small)console.error(`${o.id}: photo is only ${o.w} pixels wide, it must be at least ${MIN}. ${o.u}`);process.exit(1)}
 console.log(`${L.length-unknown.length} of ${L.length} photos measured, all at least ${MIN} pixels wide`)}
-module.exports.width=width;
+module.exports.width=width;module.exports.measure=measure;
 if(require.main===module)photos(JSON.parse(require('fs').readFileSync(process.argv[2]||require('path').join(__dirname,'brands.json'),'utf8')));

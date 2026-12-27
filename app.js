@@ -45,9 +45,9 @@ if($('hn')){
  let bag=[];const btn=$('again');btn.addEventListener('click',async()=>{btn.disabled=true;if(!bag.length)bag=B.filter(x=>x!==now&&x!==on(shown)).sort(()=>Math.random()-.5);const x=bag.pop();await load(x);const go=()=>put(x,false);scrollTo({top:0,behavior:calm?'auto':'smooth'});if(!calm&&document.startViewTransition)document.startViewTransition(go).ready.catch(()=>{});else go();btn.disabled=false});
 }
 
-if($('q')){const slug=c=>c.toLowerCase().replace(/ /g,'-'),cards=all('#grid .card'),by=Object.fromEntries(B.map(x=>[x.id,x]));let cat='';
+if($('q')){const slug=c=>c.toLowerCase().replace(/ /g,'-'),cards=all('#grid .card'),A=[...B,...(window.MORE||[])],by=Object.fromEntries(A.map(x=>[x.id,x]));let cat='';
  const run=()=>{const q=$('q').value.trim().toLowerCase().split(/\s+/),o=$('own').value;let n=0;cards.forEach(c=>{const x=by[c.dataset.id],ok=(!cat||x.cat===cat)&&(!o||x.m===o)&&q.every(w=>[x.n,x.b,x.cat,x.p,x.t,x.cr.name].join(' ').toLowerCase().includes(w));if(ok){n++;$('grid').append(c)}else c.remove()});
-  all('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));$('count').textContent=n===B.length?`${n} products`:`${n} of ${B.length} products`;$('none').hidden=!!n};
+  all('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));$('count').textContent=n===A.length?`${n} products`:`${n} of ${A.length} products`;$('none').hidden=!!n};
  const go=()=>{if(calm||!document.startViewTransition)return run();cards.forEach(c=>c.style.viewTransitionName='c-'+c.dataset.id);const t=document.startViewTransition(run);t.ready.catch(()=>{});t.finished.finally(()=>cards.forEach(c=>c.style.viewTransitionName=''))};
  const hash=()=>{const b=B.find(x=>slug(x.cat)===location.hash.slice(1));cat=b?b.cat:'';run()};
  $('q').addEventListener('input',run);$('own').addEventListener('change',go);$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;history.replaceState(null,'',cat?'#'+slug(cat):location.pathname+location.search);go()}});

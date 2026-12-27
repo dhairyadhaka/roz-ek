@@ -10,6 +10,7 @@ DD is a product manager building this alone, with no technical background. Expla
 - Anything pushed to `main` goes live on Vercel within about a minute.
 - `check.js` stops the build when a brand entry is incomplete or repeated, or when a photo is under 900 pixels wide. Photos it cannot reach only give a warning.
 - `stories.json` holds the longer story on a brand page, one per brand id, with sources. A brand without one simply shows no story. Keep each under 900 words (a 5 minute read), open and read every source, include one honest note (`know`), and never guess a figure. `check.js` checks the format.
+- `products.json` holds extra products from the same brands. `add-products.js` writes it: only products in stock, high in the shop's own bestseller list, and rated 4.2 or more by 10 or more buyers. It hides (`off`) any that stop passing. The limits are in `RULES` at the top of the file. Do not edit `products.json` by hand.
 - `crafts.js` draws the craft pattern for each state; it is chosen from the state at the end of a brand's `p`.
 - `app.js` has the daily product, close-up viewer, catalogue search and reviews.
 - `api/reviews.js` stores reader reviews. `/moderate` is where the owner approves them.
@@ -22,8 +23,11 @@ DD is a product manager building this alone, with no technical background. Expla
 - Photos load from the brands' own sites. Do not copy them into this repository.
 - Before pushing: run `node build.js`, then check the pages at phone and laptop width.
 
-## A scheduled task also works here
-Every day at 5:43 am India time, a scheduled task in DD's Claude account adds up to 2 brands to `brands.json` and pushes to `main`. Pull before you start and before you push. Do not set up a second one.
+## Two daily jobs also work here, with no approval from DD
+- 5:43 am India time: a scheduled task in DD's Claude account adds 1 brand and its story and pushes to `main`. It follows `ADDING_BRANDS.md`.
+- About 6:37 am: GitHub runs `.github/workflows/daily-products.yml`, which re-checks all products, adds up to 20 and pushes to `main`. GitHub emails DD if it fails.
+
+Pull before you start and before you push. Do not set up a third.
 
 ## Open items (26 December 2026)
 - Reader reviews are built but switched off. They need an Upstash Redis store connected to the `roz-ek-product` project in Vercel, and a `REVIEW_KEY` of 12 or more characters that DD types into Vercel himself. Redeploy afterwards.

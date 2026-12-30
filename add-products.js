@@ -6,7 +6,7 @@
 const fs=require('fs'),path=require('path'),{measure}=require('./check.js');
 const RULES={perDay:20,perShopPerDay:2,perShop:12,topPlace:20,minRating:4.2,minRatings:10,minPhoto:900,minPrice:50};
 const NOT=/gift ?-?(card|box|wrap|bag)|e-?gift|voucher|sample|tester|customi[sz]|personali[sz]|engrav|warranty|\bservice|extra pages|refill|spare|replacement|workshop|masterclass|membership|subscription|shipping|packag|mystery|donat|do not|\btest\b|free gift/i;
-const CLAIM=/belly|weight|slim|detox|diabet|\bpcos|immun|hair ?-?(fall|loss|growth)|acne|pimple|cure|treatment|therap|fat ?-?burn|whiten|fairness|brighten|glow|pain|probiotic|supplement|gumm(y|ies)|capsule|tablet|ayurved|anti-?age?ing|period|sleep ?aid|heal|gut|deworm|\btick\b|flea/i;
+const CLAIM=/belly|weight|slim|detox|diabet|\bpcos|immun|hair ?-?(fall|loss|growth)|acne|pimple|cure|treatment|therap|fat ?-?burn|whiten|fairness|brighten|glow|pain|probiotic|supplement|gumm(y|ies)|capsule|tablet|ayurved|anti-?age?ing|period|sleep ?aid|heal|gut|deworm|\btick\b|flea|cleans(e|ing) (herbal|tea)|liver|kidney|chakra|energy stone|reiki|evil ?eye|good ?luck|prosperity|dark ?-?spot|pigment|wrinkle|scar\b|stress|anxiety|hormon|metabol|digest|blood|sugar control|cholesterol|thyroid|fertility|libido|height|bloat|constipat|\bcough|\bcold relief/i;
 const BADPIC=/banner|infograph|size-?_?chart|ingredient|benefit|certificat|before|chatgpt|gemini|midjourney|dall|screen ?-?_?shot|whatsapp|creative|offer|sale|poster|logo/i;
 const file=f=>path.join(__dirname,f),read=(f,d)=>fs.existsSync(file(f))?JSON.parse(fs.readFileSync(file(f),'utf8')):d;
 const today=new Date(Date.now()+5.5*36e5).toISOString().slice(0,10),daysAgo=d=>Math.round((Date.parse(today)-Date.parse(d))/864e5),nap=ms=>new Promise(r=>setTimeout(r,ms));
@@ -31,10 +31,10 @@ const l=h.match(/"aggregateRating"\s*:\s*\{[^}]*\}/);return l?ok(num(l[0],/"rati
 
 const good=r=>r&&r.a>=RULES.minRating&&r.n>=RULES.minRatings;
 function name(t,b,type=''){let s=t.replace(/[<>]/g,'').replace(/\s+/g,' ').trim();const br=new RegExp('^(the )?'+b.b.replace(/[^\w ]/g,'.')+'[\\s:–-]+','i');s=s.replace(br,'');
-s=s.split(/\s[|–—]\s|\s\|\s?|\s-\s|\/\/|\s?[([]|,\s|:\s/)[0].trim();if(s.length>38)s=s.split(/ (?:with|for) /i)[0];if(s.length>60)s=s.slice(0,60).replace(/\s+\S*$/,'');
+s=s.split(/\s?[|–—·]\s|\s?-\s|\s\/\s|\/\/|\s?[([]|,\s|:\s/)[0].trim();if(s.length>38)s=s.split(/ (?:with|for) /i)[0];if(s.length>60)s=s.slice(0,60).replace(/\s+\S*$/,'');
 if(s===s.toUpperCase()&&/[A-Z]{4}/.test(s))s=s.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());s=s.replace(/\b[A-Z]{5,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
 // "The Godfather" says little on its own, so add what the shop calls it: "The Godfather, baseball cap"
-const ty=type.replace(/^(mens?|women'?s?) /i,'').trim().toLowerCase().replace(/([^s])s$/,'$1');if(s.split(' ').length<4&&/^[a-z][a-z -]{2,22}$/.test(ty)&&!/accessor|ware|toys?$|essential|gift|combo|default|other|collection|hidden|adult|bestsell|new\b/.test(ty)&&!ty.split(/[ -]/).some(w=>s.toLowerCase().includes(w.slice(0,4))))s+=', '+ty;return s}
+const ty=type.replace(/^(mens?|women'?s?) /i,'').trim().toLowerCase().replace(/(ss|x|ch|sh)es$/,(m,a,i,t)=>/glasses$/.test(t)?m:a).replace(/([^s])s$/,(m,a,i,t)=>/(glasses|jeans|pants|shorts|trousers|pyjamas|leggings)$/.test(t)?m:a);if(s.split(' ').length<4&&/^[a-z][a-z -]{2,22}$/.test(ty)&&!/accessor|type|construction|ware|toys?$|essential|gift|combo|default|other|collection|hidden|adult|bestsell|new\b/.test(ty)&&!ty.split(/[ -]/).some(w=>s.toLowerCase().includes(w.slice(0,4))))s+=', '+ty;return s}
 const price=x=>{const v=x.variants.filter(v=>v.available!==false);return v.length?Math.min(...v.map(v=>Math.round(+v.price))):0};
 
 async function pool(L,n,f){let k=0;await Promise.all(Array.from({length:n},async()=>{while(k<L.length)await f(L[k++])}))}
@@ -53,7 +53,7 @@ const order=[...D].sort((a,b)=>shown(a)-shown(b)||seed(a)-seed(b));
 await pool(process.env.ONLY?order.filter(b=>process.env.ONLY.split(",").includes(b.id)):order,8,async b=>{const mine=P.filter(p=>p.b===b.id);if(Date.now()>stopAt)return failed.push(b.id+' (out of time)');
 try{const s=await shop(b),pairs=[],read=async h=>{const r=await rating(s,h);if(r)pairs.push(r);return r};
 for(const p of mine){const x=s.info[p.h],k=s.place(p.h);let off='';
-if(!x||!price(x))off='sold out';else if(!k||k>s.limit*1.5)off='no longer a bestseller';
+if(x)p.n=name(x.title,b,x.product_type||'');if(!x||!price(x))off='sold out';else if(CLAIM.test(x.title)||NOT.test(x.title))off='name does not pass the filter';else if(!k||k>s.limit*1.5)off='no longer a bestseller';
 else{p.pr=price(x);p.k=k;if(daysAgo(p.rd)>=7){const r=await read(p.h);p.rd=today;if(r){p.a=r.a;p.n2=r.n}}if(p.a<RULES.minRating)off='rating fell'}
 if(off&&!p.off)hidden++;if(!off&&p.off)back++;if(off)p.off=off;else delete p.off;p.v=today}
 const main=(new URL(b.u).pathname.split('/products/')[1]||'').toLowerCase(),pass=[];let looked=0;

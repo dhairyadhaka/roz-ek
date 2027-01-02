@@ -14,6 +14,7 @@ DD is a product manager building this alone, with no technical background. Expla
 - `crafts.js` draws the craft pattern for each state; it is chosen from the state at the end of a brand's `p`.
 - `app.js` has the daily product, close-up viewer, catalogue search and reviews.
 - `api/reviews.js` stores reader reviews. `/moderate` is where the owner approves them.
+- Visitor counting is Vercel Analytics on the free Hobby plan, switched on 2 January 2027. `build.js` adds its script to every page. DD wants to spend nothing, so never move to a paid plan. The free plan does not count button clicks such as “Buy”.
 
 ## Rules
 - `brands.json` order decides the daily product, counted from 26 December 2026. Add at the end. Moving or removing an entry changes which product shows on later days.
@@ -32,5 +33,4 @@ Pull before you start and before you push. Do not set up a third.
 ## Open items (26 December 2026)
 - Reader reviews are built but switched off. They need an Upstash Redis store connected to the `roz-ek-product` project in Vercel, and a `REVIEW_KEY` of 12 or more characters that DD types into Vercel himself. Redeploy afterwards.
 - The brands have not yet been asked for permission to use their photos.
-- Visitor counting (Vercel Analytics) is not set up.
 - Blue Tokai's home state is not confirmed, so it uses the general block print.

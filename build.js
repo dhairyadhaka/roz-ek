@@ -33,7 +33,7 @@ fs.writeFileSync(`${O}/${file}`,`<!DOCTYPE html>
 <main id="main">${body(r)}</main>
 <footer><a class="logo" href="${r}index.html">Roz Ek</a><p>One new-age Indian product, every day. Prices and ratings were read when each brand was added and will change. Photos belong to the brands and load from their own sites. Craft patterns are our own drawings. Not affiliated with the brands.</p></footer>
 <dialog id="zoom" aria-label="Closer look"><div class="pan"><img alt=""></div><div class="zbar"><button type="button" data-z="-1">Previous</button><span></span><button type="button" data-z="1">Next</button><button type="button" data-z="x">Close</button></div></dialog>
-${data?`<script src="${r}brands.js"></script>`:''}${more?`<script src="${r}more.js"></script>`:''}<script src="${r}app.js"></script></body></html>`)};
+${data?`<script src="${r}brands.js"></script>`:''}${more?`<script src="${r}more.js"></script>`:''}<script src="${r}app.js"></script><script defer src="/_vercel/insights/script.js"></script></body></html>`)};
 // the brand stories in stories.json: how it began, the money, one honest note, one fun fact
 const paras=s=>s.split('\n\n').map(p=>`<p>${e(p)}</p>`).join('');
 const words=s=>JSON.stringify([s.h,s.lead,s.nums,s.parts,s.money,s.know,s.fun]).split(/\s+/).length;
